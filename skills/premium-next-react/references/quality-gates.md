@@ -10,6 +10,8 @@ Use the checks relevant to the actual site. Treat these as acceptance criteria, 
 - Trace factual claims to supplied content or a verifiable source. Label sample content. Remove fabricated proof and unlicensed reference assets.
 - Check the logo-swap test: changing only the name should not turn the site into another brand's finished site.
 - Keep the design convincing with motion disabled. Do not score it by the number of effects or libraries.
+- Confirm the page's emphasis fits its arrival context and role. A campaign, homepage, archive, and article should not all inherit the same structure or action hierarchy.
+- Check shared type, spacing, color, and shape roles across varied real content. Fix accidental inconsistencies and optical misalignment without flattening purposeful differences.
 
 ## 2. Responsive composition
 
@@ -30,6 +32,7 @@ Inspect representative narrow mobile (about 360px), larger mobile, tablet, deskt
 - Use established accessible components for modal/menu/accordion complexity. Validate behavior, not just ARIA attributes.
 - Honour reduced motion for transforms, layout motion, parallax, SVG animation, video, and WebGL. Ensure auto-running movement meets pause/stop/hide requirements; avoid flashing effects.
 - Test form validation, a pending request, failure, and success. Announce significant status changes without repeatedly interrupting the screen reader.
+- Review the component state inventory. Test only relevant states, but do not omit current/selected, unavailable-service, or recovery behavior when those can occur. Preserve entered values after failed submissions.
 
 ## 4. Performance and resilience
 
@@ -48,7 +51,14 @@ Core Web Vitals thresholds apply to the 75th percentile of field visits. A lab r
 
 Test slow loading and unavailable optional assets. Check console/hydration errors. Test a WebGL-unavailable state if 3D exists. Test initial HTML/JS-disabled behavior where the chosen rendering architecture supports it. For a client-rendered React SPA, record its dependency on JavaScript instead of claiming no-JS parity.
 
-## 5. Delivery evidence
+## 5. Routes and final details
+
+- Open included routes directly and refresh them. Check nested URLs, anchors, selected navigation, back/forward, and a useful unknown-route recovery path.
+- Inspect page title, description, favicon, and share assets; confirm canonical/indexing decisions against the actual deployment. Do not invent the production domain.
+- Follow footer/contact destinations. Include only applicable, supplied or verified policy/consent material; do not create empty legal links for appearance.
+- Confirm each detail view, viewer, and isolated page offers a useful way to return or continue.
+
+## 6. Delivery evidence
 
 Keep a short record:
 

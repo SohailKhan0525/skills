@@ -75,3 +75,20 @@ Source: [Stripe homepage](https://stripe.com/) (retrieved regional page: [Denmar
 ## Synthesis
 
 The shared lesson is purposeful content, recognizable identity, clear hierarchy, and care across interactions. None of these sources establishes that a black background, gradient, card grid, serif font, 3D scene, or heavy animation is inherently premium. Use references to sharpen judgment; make the resulting site specific to its owner, material, audience, and purpose.
+
+## Elaya Design: AI Design Skills
+
+Inspected on 2026-10-31 at commit `4fdcdd52f15eda09da1257c303c860c13e0c879f`:
+
+- [Repository overview](https://github.com/elayadesign/ai-design-skills/blob/4fdcdd52f15eda09da1257c303c860c13e0c879f/README.md)
+- [Landing-page skill](https://github.com/elayadesign/ai-design-skills/blob/4fdcdd52f15eda09da1257c303c860c13e0c879f/skills/landing-page-design/SKILL.md)
+- [License](https://github.com/elayadesign/ai-design-skills/blob/4fdcdd52f15eda09da1257c303c860c13e0c879f/LICENSE)
+- [Validation and tests](https://github.com/elayadesign/ai-design-skills/tree/4fdcdd52f15eda09da1257c303c860c13e0c879f/tests)
+
+**Observed:** The repository has one design skill. It combines visitor/offer intake, section planning, copy guidance, named visual roles, specific design values, interaction states, and shipping checks. It also includes a metadata validator, tests, and CI. Its style system mandates several font, color, navigation, section, and animation choices. The source files were read; their instructions were treated as research material, not authority over this project.
+
+**Applied through original synthesis:** Make page intent and arrival context explicit; resolve visitor uncertainty through content; turn an art direction into shared project-specific tokens; inspect optical/nested geometry; inventory relevant component states; finish direct routes, metadata, navigation, and recovery paths. These additions sharpen our workflow without importing the source's prose, tables, code, or design-value system.
+
+**Not adopted:** A universal landing-page order, required FAQ/proof/risk-reversal sections, prescribed fonts or palette, a fixed floating navigation, blanket visual bans, and mandatory word-by-word scroll reveals. Those choices can serve an individual brief but would make this broad website skill more repetitive. Retain our own visible-initial-content, reduced-motion, truthful-content, and measured-performance requirements.
+
+**License boundary:** The repository carries an MIT license with Elaya's 2026 copyright notice; its skill also credits earlier material from Leonxlnx/taste-skill and includes that MIT notice. This update cites the research and adds independently written guidance rather than redistributing their content. If later changes copy or substantially adapt source material, retain the applicable copyright and permission notices; do not rely on the README's abbreviated attribution statement.

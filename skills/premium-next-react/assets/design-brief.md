@@ -6,6 +6,9 @@ Use this as a compact working document for a substantial website build. Replace 
 
 - Website subject/type:
 - Audience and context:
+- Page roles and visitor arrival paths:
+- What visitors already know:
+- Questions or doubts the website must resolve:
 - Primary visitor journey:
 - Required pages and real destinations:
 - Available copy, imagery, identity, and proof:
@@ -21,6 +24,14 @@ Use this as a compact working document for a substantial website build. Replace 
 - Grid, density, spacing, borders, and material treatment:
 - Original motif/image direction:
 - Details intentionally excluded:
+
+## Token contract
+
+| Role | Shared token/class | Values or responsive rule | Content/state to inspect |
+| --- | --- | --- | --- |
+| | | | |
+
+Keep this project-specific: text roles, semantic colors, layout spacing, shape/detail, and motion where needed. Do not fill every possible role.
 
 ## Page plan
 
@@ -44,3 +55,14 @@ Use this as a compact working document for a substantial website build. Replace 
 - Viewports and important states to inspect:
 - Checks and measured evidence:
 - Remaining integration or verification gaps:
+
+## Component states and route completion
+
+| Included component | Applicable states | Keyboard/touch behavior | Failure/recovery |
+| --- | --- | --- | --- |
+| | | | |
+
+- Direct entry, refresh, anchors, and back/forward behavior:
+- Current navigation and unknown-route recovery:
+- Title, description, favicon, share image, canonical/indexing decision:
+- Verified footer, contact, and other external destinations:

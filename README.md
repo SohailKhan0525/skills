@@ -42,6 +42,7 @@ Explicit skill-invocation syntax varies by agent. You can also ask the agent to 
 | --- | --- |
 | [SKILL.md](skills/premium-next-react/SKILL.md) | The complete build/refine workflow and resource routing |
 | [Art direction](skills/premium-next-react/references/art-direction.md) | Content-led composition, typography, imagery, mobile, and originality checks |
+| [Design system and states](skills/premium-next-react/references/design-system-and-states.md) | Page intent, project-specific tokens, optical detail, component states, and finished routes |
 | [Framework tracks](skills/premium-next-react/references/frameworks.md) | Separate Next.js and React/Vite implementation guidance |
 | [Motion](skills/premium-next-react/references/motion.md) | Motion/Framer Motion APIs, recipes, accessibility, and performance |
 | [Illustration and 3D](skills/premium-next-react/references/illustration-and-3d.md) | Original animated SVG and optional Three.js/React Three Fiber |
@@ -49,13 +50,15 @@ Explicit skill-invocation syntax varies by agent. You can also ask the agent to 
 | [Design brief](skills/premium-next-react/assets/design-brief.md) | A reusable concept, page, and motion planning template |
 | [Research notes](skills/premium-next-react/references/research-notes.md) | Dated first-party references and what transfers from them |
 
-The skill asks the agent to make the static composition convincing before adding animation, choose sections from visitor needs, use real destinations and honest form states, and inspect the rendered result. It avoids a fixed palette, repeated card-grid formula, fabricated social proof, and mandatory 3D.
+The skill asks the agent to make the static composition convincing before adding animation, choose sections from visitor needs and arrival context, turn the concept into reusable tokens, use real destinations and honest form states, and inspect the rendered result. It avoids a fixed palette, repeated card-grid formula, fabricated social proof, and mandatory 3D.
 
 Modern Motion continues Framer Motion. The skill uses `motion` for new implementations and respects an existing `framer-motion` setup; it does not install both to satisfy two names.
 
 ## Research and scope
 
 Researched on **31 October 2026** using official pages and documentation: Linear, Raycast, Pentagram, Instrument, Stripe, Supastarter, Next.js, React, Vite, Motion, React Three Fiber, W3C, and web.dev. Source links and evidence limits are included in the references. Supastarter informs reusable code organization only; its commercial code and skills are not included.
+
+The same-day update also studied [Elaya Design's AI Design Skills](https://github.com/elayadesign/ai-design-skills) at a pinned commit. Our research notes explain the useful principles, the fixed visual rules we chose not to adopt, and the source's license boundaries. The new guidance is independently written for broad website work.
 
 These are original instructions and small implementation examples, not copies of reference websites or a bundled website theme. The skill aims for careful, ambitious work; it cannot guarantee design awards, revenue, or a particular performance score. Image, font, and service licenses remain the responsibility of each website project.
 

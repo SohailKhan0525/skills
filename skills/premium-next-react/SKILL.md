@@ -12,6 +12,7 @@ Build a website with a recognizable point of view and a complete visitor journey
 | Task | Resource |
 | --- | --- |
 | Choose concept, composition, typography, copy, and responsive behavior | [Art direction](references/art-direction.md) |
+| Turn the concept into reusable tokens, component states, and finished routes | [Design system and states](references/design-system-and-states.md) |
 | Learn from the supplied references without copying their identity | [Research notes](references/research-notes.md) |
 | Implement in Next.js or an existing React project | [Framework tracks](references/frameworks.md) |
 | Build animation with Motion or an installed Framer Motion version | [Motion](references/motion.md) |
@@ -26,6 +27,8 @@ For a small correction, read the affected reference and make the correction. Do 
 Inspect repository instructions, package manifest, lockfile, router, existing components, assets, fonts, and content before choosing tools. Preserve working behavior and the user's existing brand unless asked to change it. This skill targets Next.js and React; do not silently migrate a different framework.
 
 Identify the audience, subject, primary visitor action, required pages, available evidence/assets, and constraints. Distinguish a portfolio, editorial publication, service business, brand site, and product launch. A SaaS reference does not make the requested website a SaaS application. Do not add authentication, billing, subscriptions, or dashboards unless requested separately.
+
+Identify each page's role and how visitors arrive. A campaign can focus on one offer; a homepage, archive, or publication may support several legitimate intentions. Record what visitors already know and what they still need to understand, trust, compare, or do. Use those unanswered questions to select content and emphasis.
 
 Ask only for information that blocks a correct result. Otherwise state brief assumptions and build. When assets are missing, choose an original typographic/SVG treatment or licensed/generated imagery where available. Do not use empty image placeholders as the final design.
 
@@ -60,6 +63,8 @@ Read the matching framework track. Implement semantic landmarks, navigation, rea
 
 Create semantic design tokens for surfaces, text, accents, spacing, type, borders, radii, and motion. Derive them from this concept rather than importing a universal “premium palette.” Use a small, coherent font set with lawful assets and readable fallbacks. Use fluid typography with sensible maximums and text measures. Keep component primitives accessible while giving their styling a deliberate identity.
 
+For substantial builds, read the design-system reference and define a compact token contract before repeating components. Name text and layout roles, specify responsive behavior, and implement shared variables/classes. Inspect optical alignment and closely nested geometry; consistency should support this concept rather than force every website into the same values.
+
 Compose mobile intentionally. Reflow layouts, select useful image crops, simplify decorative density, and preserve reading order; do not merely shrink the desktop canvas. Verify long headings, wrapped navigation, touch controls, zoom, and content overflow. Preserve a normal cursor and native scrolling by default.
 
 ## 5. Add purposeful motion and illustration
@@ -81,6 +86,8 @@ Make navigation, mobile menus, anchors, galleries, accordions, filters, and form
 For contact, booking, newsletter, or commerce links, use the agreed destination/service. Never simulate a successful submission as if something was sent. If no endpoint is provided, complete the UI and validation, clearly expose the integration boundary, and state the limitation. Do not invent a database or service requirement for a simple site.
 
 Include relevant pending, empty, invalid, error, success, and offline/failure behavior. A static presentation needs fewer states than an interactive gallery; scope them to actual functionality. Keep secrets out of client bundles and validate real form submissions server-side at their service boundary.
+
+Map included components to their actual states and input methods. Make confirmations specific and errors actionable; preserve user input and focus through recovery. Finish the surrounding routes too: current navigation state, direct URLs, unknown-route recovery, favicon, metadata, and real footer destinations. Include legal or consent material only when applicable and supplied or verified.
 
 ## 7. Inspect and revise the rendered result
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Premium Next.js & React"
+  short_description: "Distinctive websites with purposeful motion and real flows"
+  default_prompt: "Use $premium-next-react to build a distinctive Next.js or React website with original art direction, purposeful motion, and a complete visitor journey."

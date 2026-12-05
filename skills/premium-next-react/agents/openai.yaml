@@ -1,4 +1,9 @@
 interface:
-  display_name: "Premium Next.js & React"
-  short_description: "Distinctive websites with purposeful motion and real flows"
-  default_prompt: "Use $premium-next-react to build a distinctive Next.js or React website with original art direction, purposeful motion, and a complete visitor journey."
+  display_name: Code First Websites
+  short_description: Build distinctive React sites with GSAP and code art
+  default_prompt: Use $premium-next-react to plan and build a distinctive React
+    or Next.js website with mandatory GSAP motion and original code-only illustrations.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true

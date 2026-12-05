@@ -23,3 +23,5 @@ Copy the complete [`skills/premium-next-react/`](skills/premium-next-react/SKILL
 [Live 75-site audit](skills/premium-next-react/references/live-audit-75.md) · [150 browser attempts and metrics](skills/premium-next-react/references/live-audit-metrics.csv)
 
 [MotionSites study and production method](skills/premium-next-react/references/motionsites-study.md): a small Free sample and original scene contracts, not copied gallery content.
+
+[Fourteen handpicked MotionSites references](skills/premium-next-react/references/motionsites-handpicked.md) cover evidence windows, spatial composition, and expressive footers without reusing source materials.

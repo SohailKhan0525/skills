@@ -29,3 +29,5 @@ A student makes a one-sentence idea, a limit, and a test. Give the page a single
 At 390, 768, and 1440 CSS pixels, read the first headline and CTA, inspect both scroll directions, and confirm the rendered artwork reaches at least a start, midpoint, and settled pose. Check real CTA, focus, and complete artifact export separately from motion. On long pages, sample a middle section and closing action too. Check any clip is intentional and no part of the reading rail can disappear under the scene. Compare source, prompt, observed preview, and independently verified implementation as four separate claims.
 
 See the [MotionSites research ledger](motionsites-study.md) for the sample and its access limits.
+
+For a larger **curated** comparison, use [the fourteen handpicked references](motionsites-handpicked.md). When a page needs a before/after or a memorable close, specify both the evidence window's stationary labels and the footer's settled state before implementing effects. Verify changed runtime attributes and working navigation, not just a screenshot or an imported library.

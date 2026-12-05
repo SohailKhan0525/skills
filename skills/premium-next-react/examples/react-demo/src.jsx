@@ -37,8 +37,6 @@ function Section({data,index}) {
  const host=useRef(null)
  const [id, label, title, copy, family, scrub]=data
  useGSAP(()=>{
-  const media=gsap.matchMedia()
-  media.add('(prefers-reduced-motion: no-preference)',()=>{
    const el=host.current
    const trace=el.querySelector('[data-motion]')
    const response=el.querySelector('[data-response]')
@@ -51,8 +49,6 @@ function Section({data,index}) {
    else if(index===3 || index===7) timeline.fromTo(trace,{scaleX:.78,transformOrigin:'50% 50%'},{scaleX:1,duration:.55,ease:'power2.out'})
    else timeline.fromTo(trace,{y:9,opacity:.5},{y:0,opacity:1,duration:.46,ease:'power2.out'})
    timeline.fromTo(response,{opacity:.15},{opacity:1,duration:.27,ease:'power2.out'},'-=0.14')
-  })
-  return () => media.revert()
  },{scope:host})
  return <section id={id} ref={host} data-motion-section={family} aria-labelledby={id+'-title'}>
    <div><p className="index">{label}</p>{index===0?<h1 id={id+'-title'}>{title}</h1>:<h2 id={id+'-title'}>{title}</h2>}

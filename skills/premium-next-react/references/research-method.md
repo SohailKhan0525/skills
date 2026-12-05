@@ -43,3 +43,5 @@ All included writing, recipes and example code are original. Third-party website
 For future refreshes record date, URL, inspection method, observed state, viewport if known, and the exact limit. Preserve the distinction between observation and recommendation. Never upgrade an evidence label because an inferred design sounds plausible.
 
 For the December refresh, see the [cloud-browser supplement](browser-supplement.md), [24-skill comparison](design-skills-update.md), and [all-frame numeric archive with visual beat map](video-frame-analysis.md).
+
+Read the [live 75-site audit](live-audit-75.md) for the December 5 refresh: 150 desktop/mobile attempts, live measured coverage, and explicit fallback or access gaps. The [CSV](live-audit-metrics.csv) preserves the measurements; these are not claims of GSAP use by the reference sites.

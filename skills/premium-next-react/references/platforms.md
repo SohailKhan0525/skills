@@ -74,7 +74,7 @@ Use a short real test brief, for example:
 
 > Use premium-next-react to plan a React landing page for a bicycle repair booking service. The audience is city commuters; the goal is a repair booking. Use original code-only animated illustrations, GSAP in each section and no buttons inside illustrations. Produce the product questions, an eight-section plan and the motion map before implementation.
 
-Confirm the agent distinguishes real page CTA buttons from noninteractive illustration marks. Confirm every major section has explicit GSAP behavior, a small-screen treatment and a reduced-motion state. If the agent omits GSAP, the response fails the skill’s acceptance gate even if its copy sounds polished.
+Confirm the agent distinguishes real page CTA buttons from noninteractive illustration marks. Confirm every major section has explicit GSAP behavior, and a small-screen treatment. If the agent omits GSAP, the response fails the skill’s acceptance gate even if its copy sounds polished.
 
 Update by comparing the installed version with the chosen release, preserve local changes, replace the full folder, and recheck discovery. Do not install duplicate aliases for the same skill. Removing this package means removing only its installed directory, not a shared skills parent.
 

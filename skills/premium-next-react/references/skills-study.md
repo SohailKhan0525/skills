@@ -140,7 +140,7 @@ Source: [algorithmic-art manifest](https://github.com/anthropics/skills/blob/mai
 
 **Studied:** Manifest: philosophy and generative-process guidance.
 
-**Transfer:** Build original forms from seeded noise, fields, particles and constrained randomness. Deterministic seeds make screenshots, reduced-motion states and bug reproduction repeatable.
+**Transfer:** Build original forms from seeded noise, fields, particles and constrained randomness. Deterministic seeds make screenshots and bug reproduction repeatable.
 
 **Reject or adapt:** Do not ship the source’s interactive parameter viewer in the product illustration. This package requires autonomous, button-free artwork, appropriate semantic explanation and bounded work per frame.
 
@@ -200,7 +200,7 @@ Source: [web-design-guidelines manifest](https://github.com/vercel-labs/agent-sk
 
 **Studied:** Full manifest plus bundled references/command.md.
 
-**Transfer:** Audit semantics, keyboard focus, form labels/errors, reduced motion, text overflow, deep links and layout stability. Pin the review rules so an audit can be reproduced.
+**Transfer:** Audit semantics, keyboard focus, form labels/errors, text overflow, deep links and layout stability. Pin the review rules so an audit can be reproduced.
 
 **Reject or adapt:** Do not copy every house style as universal UX law. In particular, a button-free illustration must be finite or scroll-driven; endless autoplay requires an accessible pause strategy outside the artwork.
 
@@ -270,9 +270,9 @@ Source: [brutalist-skill manifest](https://github.com/Leonxlnx/taste-skill-class
 
 Source: [gsap-core manifest](https://github.com/greensock/gsap-skills/blob/main/skills/gsap-core/SKILL.md).
 
-**Studied:** Manifest: methods, vars, targets, easing, responsive/reduced-motion sections.
+**Studied:** Manifest: methods, vars, targets, easing, responsive sections.
 
-**Transfer:** Choose to/from/fromTo deliberately, scope targets, reuse easing tokens, and branch with matchMedia. A motion system needs stable start/end states and a meaningful reduced-motion variant.
+**Transfer:** Choose to/from/fromTo deliberately, scope targets, reuse easing tokens, and use matchMedia for responsive layout if needed. A motion system needs stable start/end states and a Vite/Next.js runtime check.
 
 **Reject or adapt:** Do not let a library recommendation override user constraints. Do not hide all content in CSS awaiting JavaScript or apply long stagger chains to essential text.
 

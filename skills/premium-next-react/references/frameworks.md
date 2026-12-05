@@ -12,6 +12,6 @@ Preserve the existing router and render/build tooling. For Vite, build the produ
 
 ## Shared
 
-Read [implementation and QA](implementation-and-qa.md) and use the [runnable React proof](../examples/react-demo/README.md) for sample timeline and reduced-motion behavior. Keep a raster-free network audit separate from static inspection. Real navigation, controls, forms, error and loading states belong outside passive illustrations.
+Read [implementation and QA](implementation-and-qa.md) and use the [runnable React proof](../examples/react-demo/README.md) for sample timeline and scroll behavior. Keep a raster-free network audit separate from static inspection. Real navigation, controls, forms, error and loading states belong outside passive illustrations.
 
 Sources: [Next.js server/client components](https://nextjs.org/docs/app/getting-started/server-and-client-components), [Next.js static exports](https://nextjs.org/docs/app/guides/static-exports), [GSAP for React](https://gsap.com/resources/React/), [Vite static deployment](https://vite.dev/guide/static-deploy).

@@ -10,7 +10,7 @@ Source review, 2026-12-05. These are 24 distinct public agent skills, not endors
 | 2 | [Anthropic Frontend Design](https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md) | Derive the hero and typography from the subject matter. Confirm an unclear brief before design decisions become code. |
 | 3 | [Impeccable](https://github.com/pbakaus/impeccable/blob/main/plugin/skills/impeccable/SKILL.md) | Separate shaping, critique, accessibility, and final polish. Store product and visual context so they don't drift. |
 | 4 | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md) | Reason from product type to palette, typography, and interaction requirements before styling components. |
-| 5 | [Vercel Web Design Guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md) | Audit focus, hit targets, form behavior, and reduced motion independently of aesthetics. Make defects actionable with file and line references. |
+| 5 | [Vercel Web Design Guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md) | Audit focus, hit targets, form behavior independently of aesthetics. Make defects actionable with file and line references. |
 | 6 | [UI Design](https://raw.githubusercontent.com/mblode/agent-skills/main/skills/ui-design/SKILL.md) | Write a visual thesis and a short list of motifs to avoid. Keep direction, implementation, and stress testing distinct. |
 | 7 | [Product Design](https://raw.githubusercontent.com/mblode/agent-skills/main/skills/product-design/SKILL.md) | Before choosing controls, define action scope, reversibility, and all reachable states, including errors and recovery. |
 | 8 | [Typography Audit](https://raw.githubusercontent.com/mblode/agent-skills/main/skills/typography-audit/SKILL.md) | Inspect actual wrapping, line length, font loading, and optical spacing with real content instead of ideal placeholders. |
@@ -39,6 +39,6 @@ Source review, 2026-12-05. These are 24 distinct public agent skills, not endors
 ## How to apply the findings
 
 - **Brief → plan → design → code → verify.** Ask about missing audience, product, or primary action. Map the visitor's questions to unique sections; give each a factual purpose rather than filling a template.
-- **One signature sequence plus supporting motion.** Mandatory GSAP does not mean identical reveals, oversized motion, or blocking the task. Use GSAP to make each substantial section's role visible and provide an equally legible reduced-motion state.
+- **One signature sequence plus supporting motion.** Mandatory GSAP does not mean identical reveals, oversized motion, or blocking the task. Use GSAP to make each substantial section's role visible while keeping the main content readable throughout the animation.
 - **Evidence over adjectives.** Pair implementation source with browser observations, and separate visible motion from inferred implementation. Report any browser test that could not run.
 - **Original code illustrations.** Borrow motion principles only. A finite, automatic reveal or scroll-controlled causal sequence can demonstrate what a product does without fake buttons, copied assets, or interactive mock chrome.

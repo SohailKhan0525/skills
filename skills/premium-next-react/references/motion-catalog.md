@@ -12,23 +12,23 @@ Reviewed against primary GSAP documentation on 2026-12-05. This is a selection c
 
 ## Mandatory contract
 
-GSAP is required, not a suggestion. Every substantial page section must have an intentional, implemented GSAP motion role, recorded in a motion map with a recipe ID, target, trigger, and reduced-motion state. A package import, an unused timeline, or one hero animation does not satisfy section coverage. Verify motion in a running browser. Keep meaningful hierarchy: one signature sequence, several supporting sequences and quiet transitions. Do not turn every section into a pin, spectacle or perpetual loop. Functional utility pages still need proportionate state/transition motion, not filler sections.
+GSAP is required, not a suggestion. Every substantial page section must have an intentional, implemented GSAP motion role, recorded in a motion map with a recipe ID, target, trigger. A package import, an unused timeline, or one hero animation does not satisfy section coverage. Verify motion in a running browser. Keep meaningful hierarchy: one signature sequence, several supporting sequences and quiet transitions. Do not turn every section into a pin, spectacle or perpetual loop. Functional utility pages still need proportionate state/transition motion, not filler sections.
 
 Passive product demonstrations and illustrations contain **no buttons, links, tabs, toggles, sliders, play/replay controls, fake clicking cursors, drag handles or focusable elements**. Tell their story automatically on entry or through ordinary page scrolling. Real navigation, forms and CTAs remain outside illustrations. Use original DOM/CSS, inline SVG, Canvas or procedural geometry/shaders. No photos, screenshots, image textures, videos, downloaded illustrations or copied demo layouts.
 
-Use finite autonomous sequences of at most five seconds, then hold a useful final state without immediately restarting. Longer explanations must use ordinary page scrolling and persistent labels. Do not introduce continuous autoplay, even with a page-level pause setting, unless the user explicitly changes this requirement. If the user authorizes that change, any necessary pause/stop control must remain outside all illustration containers. Respect system reduced motion and stop rendering offscreen/in background tabs. Never make a demo require interaction to expose its meaning.
+Use finite autonomous sequences of at most five seconds, then hold a useful final state without immediately restarting. Longer explanations must use ordinary page scrolling and persistent labels. Do not introduce continuous autoplay, even with a page-level pause setting, unless the user explicitly changes this requirement. If the user authorizes that change, any necessary pause/stop control must remain outside all illustration containers. Stop rendering offscreen/in background tabs. Never make a demo require interaction to expose its meaning.
 
 ## Implementation rules
 
 1. Render readable semantic content in the server/initial HTML. Apply hidden start states only after animation setup succeeds. An import failure or JavaScript-disabled page must retain content and real actions.
 2. In React use scoped `useGSAP` from `@gsap/react`; delayed/event-created animations use `contextSafe`. Clean up custom listeners, observers, rendering loops and graphics resources too. In Next.js keep animation code in client components and leave content/server work outside the client boundary when possible.
-3. Use `gsap.matchMedia()` for desktop/mobile/reduced-motion branches, with a complete static state for reduced motion. Clean up the matchMedia instance. Recheck when the preference changes.
+3. Use `gsap.matchMedia()` for responsive layout branches when needed. Clean up the matchMedia instance. GSAP should visibly run on narrow screens too.
 4. For scrub sequences use a stable trigger/pin wrapper and animate its children. One master timeline owns a sequence. Do not attach competing ScrollTriggers to children inside a parent-controlled timeline. Do not invoke layout reads or state updates every animation frame.
-5. Build horizontal motion only where its sequence communicates something. Provide a normal vertical mobile/reduced-motion layout. `containerAnimation` requires linear movement; its nested triggers do not support pinning or snapping. Native page scrolling remains available. Do not globally prevent wheel/touch defaults or install scroll hijacking with Observer.
+5. Build horizontal motion only where its sequence communicates something. Provide a normal vertical mobile layout. `containerAnimation` requires linear movement; its nested triggers do not support pinning or snapping. Native page scrolling remains available. Do not globally prevent wheel/touch defaults or install scroll hijacking with Observer.
 6. Measure after layout/fonts settle. Refresh after genuine layout changes such as disclosure expansion. Use function-based dimensions and rebuild responsive sequences when needed. Do not call refresh on every frame.
 7. Animate transform/opacity first. Clipping, SVG strokes and shaders require profiling. Cap decorative geometry, draw calls, shader complexity and device-pixel ratio based on measured mobile behavior. Use demand rendering where possible. Do not install multiple scroll-smoothing systems.
 8. Keep screen-reader semantics, keyboard focus, anchor links, text selection and browser find intact. SplitText's automatic labeling does not make nested links safe automatically; avoid splitting interactive content. Keep a stable text equivalent for counters, charts and canvas.
-9. Treat suggested durations, travel distances and budgets as design starting points, not measured universal thresholds. Verify desktop, narrow mobile, touch, keyboard, reduced motion, resize, route remount and fast-scroll behavior. Record failures honestly.
+9. Treat suggested durations, travel distances and budgets as design starting points, not measured universal thresholds. Verify desktop, narrow mobile, touch, keyboard, resize, route remount and fast-scroll behavior. Record failures honestly.
 
 ## Scroll-linked recipes
 
@@ -42,7 +42,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** ScrollTrigger scrub; scaleY with a top transform origin.
 
-**Mobile / reduced motion:** Use a small top-edge rail on mobile; reduced motion shows static chapter positions.
+**Narrow layout:** Use a small top-edge rail on mobile.
 
 **Budget / failure to avoid:** One transform; do not imply time remaining or use the rail as the sole navigation. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -54,7 +54,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** ScrollTrigger progress drives a premeasured x/scaleX timeline.
 
-**Mobile / reduced motion:** Wrap labels normally on mobile; reduced motion uses an immediate aria-current update.
+**Narrow layout:** Wrap labels normally on mobile.
 
 **Budget / failure to avoid:** Measure once after fonts/layout settle; never move labels or keyboard targets. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -66,7 +66,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** SplitText lines with masks; one scrubbed timeline for line yPercent.
 
-**Mobile / reduced motion:** Use words or whole-heading motion at narrow widths; reduced motion leaves text unmasked.
+**Narrow layout:** Use words or whole-heading motion at narrow widths.
 
 **Budget / failure to avoid:** Re-split after line changes; do not split links or long paragraphs. [API basis](https://gsap.com/docs/v3/Plugins/SplitText/).
 
@@ -78,7 +78,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub timeline animates pseudo-element scaleX via CSS variables.
 
-**Mobile / reduced motion:** Stack naturally without changing reading order; reduced motion renders final emphasis.
+**Narrow layout:** Stack naturally without changing reading order.
 
 **Budget / failure to avoid:** No low-contrast inactive text; one highlighted thought at a time. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -90,7 +90,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** DrawSVG plus a scrubbed y/opacity tween.
 
-**Mobile / reduced motion:** Move notes below paragraphs on mobile; reduced motion shows the connector and note.
+**Narrow layout:** Move notes below paragraphs on mobile.
 
 **Budget / failure to avoid:** Connector must be decorative; labels retain their complete meaning without it. [API basis](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/).
 
@@ -102,7 +102,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** ScrollTrigger scrub on spine scaleY; labelled node tweens.
 
-**Mobile / reduced motion:** Keep the same vertical sequence on mobile; reduced motion shows all nodes.
+**Narrow layout:** Keep the same vertical sequence on mobile.
 
 **Budget / failure to avoid:** Use a semantic ordered list; never keep later steps inaccessible until scrolling. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -114,7 +114,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** ScrollTrigger pin and scrub; linear containerAnimation for internal triggers.
 
-**Mobile / reduced motion:** Replace with a vertical stack on small screens or reduced motion.
+**Narrow layout:** Replace with a vertical stack on small screens.
 
 **Budget / failure to avoid:** No nested pins/snaps in containerAnimation; measure actual overflow; keep a bypass link. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -126,7 +126,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub timeline on child yPercent/scale; one stable pin wrapper.
 
-**Mobile / reduced motion:** Normal card stack on mobile and reduced motion.
+**Narrow layout:** Normal card stack on mobile.
 
 **Budget / failure to avoid:** Cap the stack at four; do not animate the pinned wrapper or hide focusable content. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -138,7 +138,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub numeric positions on DOM/SVG groups or Three object refs.
 
-**Mobile / reduced motion:** Use a flat labelled diagram on mobile; reduced motion shows exploded final state.
+**Narrow layout:** Use a flat labelled diagram on mobile. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Three to five layers; avoid full-screen camera motion and invented product internals. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -150,7 +150,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** One scrub timeline with staggered translation and rotation.
 
-**Mobile / reduced motion:** Reduce travel on mobile; reduced motion shows assembled state.
+**Narrow layout:** Reduce travel on mobile.
 
 **Budget / failure to avoid:** Keep parts legible; use real product entities instead of anonymous floating cubes. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -162,7 +162,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** DrawSVG and MotionPath in the same scrubbed timeline.
 
-**Mobile / reduced motion:** Simplify the route on mobile; reduced motion shows the entire route and stops.
+**Narrow layout:** Simplify the route on mobile.
 
 **Budget / failure to avoid:** Inline original SVG only; route geometry is illustrative unless real data is supplied. [API basis](https://gsap.com/docs/v3/Plugins/MotionPathPlugin/).
 
@@ -174,7 +174,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrubbed MotionPath segments with stagger and endpoint scale settle.
 
-**Mobile / reduced motion:** Use one vertical branch tree on mobile; reduced motion shows completed routes.
+**Narrow layout:** Use one vertical branch tree on mobile.
 
 **Budget / failure to avoid:** Keep token count low; no fake interface buttons or simulated clicks. [API basis](https://gsap.com/docs/v3/Plugins/MotionPathPlugin/).
 
@@ -186,7 +186,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** ScrollTrigger scrub animates clipPath inset on a decorative layer.
 
-**Mobile / reduced motion:** Use vertically paired states on mobile and reduced motion.
+**Narrow layout:** Use vertically paired states on mobile.
 
 **Budget / failure to avoid:** Do not imply actual measurements from decorative mock data; profile clipping paint cost. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -198,7 +198,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub timeline changes transform and opacity on an aria-hidden duplicate.
 
-**Mobile / reduced motion:** Skip docking at narrow widths; reduced motion shows the normal heading.
+**Narrow layout:** Skip docking at narrow widths. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** One duplicate only; never visually hide the only accessible heading. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -210,7 +210,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** One master scrub timeline on inner artwork; text remains normal document flow.
 
-**Mobile / reduced motion:** Unpin and repeat static stage snapshots as code compositions on mobile; reduced motion shows summary state.
+**Narrow layout:** Unpin and repeat static stage snapshots as code compositions on mobile. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Bound the pinned distance; avoid nested pinning and inaccessible overlapping captions. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -222,7 +222,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** DrawSVG ranges sequenced on a scrub timeline.
 
-**Mobile / reduced motion:** Reduce line density on mobile; reduced motion shows the completed schematic.
+**Narrow layout:** Reduce line density on mobile.
 
 **Budget / failure to avoid:** Limit path complexity; do not draw essential labels one character at a time. [API basis](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/).
 
@@ -234,7 +234,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub scaleX/scaleY on SVG rectangles or DOM bars.
 
-**Mobile / reduced motion:** Switch horizontal bars on mobile; reduced motion uses final lengths.
+**Narrow layout:** Switch horizontal bars on mobile.
 
 **Budget / failure to avoid:** Preserve a shared zero baseline; never animate invented performance claims. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -246,7 +246,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub DrawSVG ranges on separate arc paths.
 
-**Mobile / reduced motion:** Use a compact legend list on mobile; reduced motion shows all segments.
+**Narrow layout:** Use a compact legend list on mobile.
 
 **Budget / failure to avoid:** Avoid 3D distortion; totals and labels must remain available as text. [API basis](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/).
 
@@ -258,7 +258,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub DrawSVG plus endpoint opacity.
 
-**Mobile / reduced motion:** Keep the x-axis meaningful on mobile; reduced motion shows the full chart.
+**Narrow layout:** Keep the x-axis meaningful on mobile.
 
 **Budget / failure to avoid:** No noisy smoothing that changes data; include values or a table outside the art. [API basis](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/).
 
@@ -270,7 +270,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub object coordinates; render DOM/SVG transforms or a single canvas.
 
-**Mobile / reduced motion:** Reduce node count on mobile; reduced motion shows grouped nodes.
+**Narrow layout:** Reduce node count on mobile.
 
 **Budget / failure to avoid:** Use seeded positions to avoid hydration mismatch; never overlap important labels. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -282,7 +282,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub a numeric object; format in onUpdate without React state each frame.
 
-**Mobile / reduced motion:** Immediate final value for reduced motion; same text layout on mobile.
+**Narrow layout:** Same text layout on mobile.
 
 **Budget / failure to avoid:** Keep a static accessible value and avoid aria-live announcements every frame. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -294,7 +294,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub timeline moves a highlight layer and reveals result groups.
 
-**Mobile / reduced motion:** Use a readable wrapping example on mobile; reduced motion shows the complete result.
+**Narrow layout:** Use a readable wrapping example on mobile.
 
 **Budget / failure to avoid:** No fake terminal command execution; preserve selectable code and horizontal overflow affordance. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -306,7 +306,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub y transforms with small unequal ranges.
 
-**Mobile / reduced motion:** Flatten layers on mobile and reduced motion.
+**Narrow layout:** Flatten layers on mobile.
 
 **Budget / failure to avoid:** Parallax belongs to decoration only; avoid large opposing motion. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -318,7 +318,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub opacity between fixed color layers; text palette changes only at tested states.
 
-**Mobile / reduced motion:** Use abrupt accessible palette changes for reduced motion; same static colors on mobile.
+**Narrow layout:** Same static colors on mobile. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Test all intermediate contrast; do not animate expensive full-screen filters. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -330,7 +330,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub Three group rotation with a demand-render invalidation callback.
 
-**Mobile / reduced motion:** Use a fixed isometric angle on mobile and reduced motion.
+**Narrow layout:** Use a fixed isometric angle on mobile. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Keep camera stable; do not use uncontrolled 360-degree spins behind text. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -342,7 +342,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub camera position and a separate look-at target object.
 
-**Mobile / reduced motion:** Use two static views on mobile/reduced motion.
+**Narrow layout:** Use two static views on mobile. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** One camera transition per page by default; clamp near/far and avoid clipping geometry. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -354,7 +354,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub a shader uniform through GSAP; render only while active.
 
-**Mobile / reduced motion:** Use an SVG outline or flat fill on mobile/reduced motion.
+**Narrow layout:** Use an SVG outline or flat fill on mobile. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** No bitmap noise texture; profile fill rate and prevent flashing edges. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -366,7 +366,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub material opacity on two procedural meshes or SVG layers.
 
-**Mobile / reduced motion:** Single solid diagram on mobile/reduced motion.
+**Narrow layout:** Single solid diagram on mobile.
 
 **Budget / failure to avoid:** Do not enable heavyweight postprocessing for this effect; handle transparent depth ordering. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -378,7 +378,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub a clipping-plane constant or a flat SVG mask.
 
-**Mobile / reduced motion:** Use a labelled cutaway on mobile/reduced motion.
+**Narrow layout:** Use a labelled cutaway on mobile.
 
 **Budget / failure to avoid:** Avoid implying manufacturing accuracy; one clipping surface and low geometry count. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -390,7 +390,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub procedural material parameters or controlled geometry values.
 
-**Mobile / reduced motion:** Use labelled side-by-side states on mobile/reduced motion.
+**Narrow layout:** Use labelled side-by-side states on mobile.
 
 **Budget / failure to avoid:** No image environment maps; use code lights and procedural shading, test extreme values. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -402,7 +402,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub transform coordinates from a deterministic grid map.
 
-**Mobile / reduced motion:** Smaller grid on mobile; reduced motion shows the compact layout.
+**Narrow layout:** Smaller grid on mobile.
 
 **Budget / failure to avoid:** Do not animate layout width per cell; use transforms and avoid implied numerical gains. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -414,7 +414,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub group x transforms and center-result opacity.
 
-**Mobile / reduced motion:** Stack inputs vertically on mobile; reduced motion shows the final relationship.
+**Narrow layout:** Stack inputs vertically on mobile.
 
 **Budget / failure to avoid:** Keep prose outside translating groups; preserve reading order. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -426,7 +426,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Measure both layouts once and scrub transforms; optionally use a paused Flip transition after React commits.
 
-**Mobile / reduced motion:** Use the list on mobile/reduced motion.
+**Narrow layout:** Use the list on mobile.
 
 **Budget / failure to avoid:** Do not invoke Flip in every onUpdate; rebuild after resize and retain stable keys. [API basis](https://gsap.com/docs/v3/Plugins/Flip/).
 
@@ -438,7 +438,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub premeasured band y/scaleY; keep table semantic.
 
-**Mobile / reduced motion:** Turn table into labelled row groups on mobile; reduced motion has static alternating bands.
+**Narrow layout:** Turn table into labelled row groups on mobile.
 
 **Budget / failure to avoid:** Do not rely on color alone; avoid replacing table cells with canvas. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -450,7 +450,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub shared motif positions while each quote stays normal flow.
 
-**Mobile / reduced motion:** Stack all quotes on mobile/reduced motion.
+**Narrow layout:** Stack all quotes on mobile.
 
 **Budget / failure to avoid:** No autoplay carousel that hides quotes; no fabricated people or logos. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -462,7 +462,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub a scanline and border-overlay opacity.
 
-**Mobile / reduced motion:** Use accessible plan cards on mobile; reduced motion keeps the final outline.
+**Narrow layout:** Use accessible plan cards on mobile.
 
 **Budget / failure to avoid:** Keep prices and purchase actions fixed and usable; never move button targets. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -474,7 +474,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub MotionPath or axis translation; timeline labels correspond to milestones.
 
-**Mobile / reduced motion:** Vertical milestones on mobile; reduced motion shows the full roadmap.
+**Narrow layout:** Vertical milestones on mobile.
 
 **Budget / failure to avoid:** Clearly distinguish planned from shipped; motion must not invent completion. [API basis](https://gsap.com/docs/v3/Plugins/MotionPathPlugin/).
 
@@ -486,7 +486,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub MotionPath on an original SVG arc plus segment emphasis.
 
-**Mobile / reduced motion:** Linear ordered list on mobile/reduced motion.
+**Narrow layout:** Linear ordered list on mobile.
 
 **Budget / failure to avoid:** Do not use a continuous spin; keep clockwise direction semantically consistent. [API basis](https://gsap.com/docs/v3/Plugins/MotionPathPlugin/).
 
@@ -498,7 +498,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub deterministic point paths and group transforms.
 
-**Mobile / reduced motion:** Reduce tokens on mobile; reduced motion displays an input-output diagram.
+**Narrow layout:** Reduce tokens on mobile.
 
 **Budget / failure to avoid:** Treat token counts as illustrative unless exact; avoid particle noise without explanation. [API basis](https://gsap.com/docs/v3/Plugins/MotionPathPlugin/).
 
@@ -510,7 +510,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub precomputed row y positions; an optional prepared Flip timeline handles final rearrangement.
 
-**Mobile / reduced motion:** Use final ordered list on mobile/reduced motion.
+**Narrow layout:** Use final ordered list on mobile. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** No per-frame React state changes; never rearrange an active real form beneath the user. [API basis](https://gsap.com/docs/v3/Plugins/Flip/).
 
@@ -522,7 +522,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub DrawSVG and opacity with named detect/repair/resolve stages.
 
-**Mobile / reduced motion:** Static annotated before/after on mobile/reduced motion.
+**Narrow layout:** Static annotated before/after on mobile. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** No simulated buttons or fake click cursor; captions explain the automated operation. [API basis](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/).
 
@@ -534,7 +534,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub transforms on aria-hidden letter groups; retain a normal text equivalent.
 
-**Mobile / reduced motion:** Use one short specimen on mobile; reduced motion shows aligned final typography.
+**Narrow layout:** Use one short specimen on mobile.
 
 **Budget / failure to avoid:** Never apply this to the only readable heading; avoid excessive character nodes. [API basis](https://gsap.com/docs/v3/Plugins/SplitText/).
 
@@ -546,7 +546,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub indicator translateY using measured paragraph anchors.
 
-**Mobile / reduced motion:** Notes become inline on mobile; reduced motion uses numbered references.
+**Narrow layout:** Notes become inline on mobile.
 
 **Budget / failure to avoid:** Only the indicator moves; not the note text or its links. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -558,7 +558,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub staggered scaleY with normalized, data-derived heights.
 
-**Mobile / reduced motion:** Use fewer bins on mobile if aggregation is honest; reduced motion shows final bins.
+**Narrow layout:** Use fewer bins on mobile if aggregation is honest.
 
 **Budget / failure to avoid:** Include units and a text/table alternative; never massage the distribution for visual drama. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -570,7 +570,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub deterministic instance positions/opacity; one canvas or a modest SVG group.
 
-**Mobile / reduced motion:** Reduce dots on mobile; reduced motion shows the final density map.
+**Narrow layout:** Reduce dots on mobile.
 
 **Budget / failure to avoid:** No random layout each render; disclose when the pattern is conceptual, not measured. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -582,7 +582,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub DrawSVG and MotionPath over three labelled route states.
 
-**Mobile / reduced motion:** Use a simple redundant-path diagram on mobile/reduced motion.
+**Narrow layout:** Use a simple redundant-path diagram on mobile.
 
 **Budget / failure to avoid:** Do not claim actual failover latency; avoid flashing outage indicators. [API basis](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/).
 
@@ -594,7 +594,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub scale/translation inside a stable overflow boundary.
 
-**Mobile / reduced motion:** Static fitted wordmark on mobile/reduced motion.
+**Narrow layout:** Static fitted wordmark on mobile. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Do not displace legal links or make the footer taller solely for animation. [API basis](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
 
@@ -606,7 +606,7 @@ Each of M001–M048 uses scroll progress as the sequence clock. Start/end ranges
 
 **GSAP mechanism:** Scrub DrawSVG or border-layer scaleX/scaleY.
 
-**Mobile / reduced motion:** Simple static outline for reduced motion; short motion range on mobile.
+**Narrow layout:** Short motion range on mobile.
 
 **Budget / failure to avoid:** No forced pause before clicking; never replace the real focus ring. [API basis](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/).
 
@@ -622,7 +622,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Core timeline on y/opacity, total 0.7-1.2 seconds.
 
-**Mobile / reduced motion:** Reduce travel on mobile; reduced motion uses the final state.
+**Narrow layout:** Reduce travel on mobile.
 
 **Budget / failure to avoid:** Do not wait for fonts or scene loading to show primary content. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -634,7 +634,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Timeline on SVG groups with a small DrawSVG finishing stroke.
 
-**Mobile / reduced motion:** Flat mark for reduced motion; fewer parts on mobile.
+**Narrow layout:** Fewer parts on mobile.
 
 **Budget / failure to avoid:** Finish within five seconds; do not use a fake loading gate. [API basis](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/).
 
@@ -646,7 +646,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Finite labelled timeline; MotionPath for tokens, transforms for output.
 
-**Mobile / reduced motion:** Show final input/process/output diagram for reduced motion.
+**Narrow layout:** Show final input/process/output diagram on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** No buttons, tabs, toggles, play icons or fake cursor in the demo. [API basis](https://gsap.com/docs/v3/Plugins/MotionPathPlugin/).
 
@@ -658,7 +658,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Finite timeline with deterministic paths and text labels.
 
-**Mobile / reduced motion:** Use fewer records on mobile; reduced motion shows categorized result.
+**Narrow layout:** Use fewer records on mobile.
 
 **Budget / failure to avoid:** Use neutral example data; show no invented live customer activity. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -670,7 +670,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Timeline on highlight scaleX and annotation translation.
 
-**Mobile / reduced motion:** Static annotated paragraph for reduced motion.
+**Narrow layout:** Static annotated paragraph on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Keep copy readable; no fake text input or submit button. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -682,7 +682,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Timeline with short stagger, masks and final group settle.
 
-**Mobile / reduced motion:** Static source-to-summary composition for reduced motion.
+**Narrow layout:** Static source-to-summary composition on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Label sample sources as examples; never invent citations or claims. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -694,7 +694,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** MorphSVG for envelope shape and MotionPath for transit.
 
-**Mobile / reduced motion:** A closed envelope with explicit caption for reduced motion.
+**Narrow layout:** A closed envelope with explicit caption on narrow screens.
 
 **Budget / failure to avoid:** Do not make security guarantees beyond supplied facts; no alarm flashing. [API basis](https://gsap.com/docs/v3/Plugins/MorphSVGPlugin/).
 
@@ -706,7 +706,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** DrawSVG and token translation in a finite timeline.
 
-**Mobile / reduced motion:** Static bidirectional path for reduced motion.
+**Narrow layout:** Static bidirectional path on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** No infinite ping loop; end with a meaningful connection state. [API basis](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/).
 
@@ -718,7 +718,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Timeline on block transforms inside a fixed timeline grid.
 
-**Mobile / reduced motion:** Final arranged schedule for reduced motion.
+**Narrow layout:** Final arranged schedule on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Keep times illustrative unless supplied; no functioning date controls inside the illustration. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -730,7 +730,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Timeline group translation and matching-line draw.
 
-**Mobile / reduced motion:** Static matched/unmatched grouping for reduced motion.
+**Narrow layout:** Static matched/unmatched grouping on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Do not fabricate revenue or hide exceptions for a cleaner visual. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -742,7 +742,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** MotionPath plus a short assembly timeline.
 
-**Mobile / reduced motion:** Simple incoming/shelf/outgoing diagram for reduced motion.
+**Narrow layout:** Simple incoming/shelf/outgoing diagram on narrow screens.
 
 **Budget / failure to avoid:** Keep token quantities symbolic; no fake purchase controls. [API basis](https://gsap.com/docs/v3/Plugins/MotionPathPlugin/).
 
@@ -754,7 +754,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Timeline labels and DrawSVG connectors.
 
-**Mobile / reduced motion:** Complete pipeline state for reduced motion.
+**Narrow layout:** Complete pipeline state on narrow screens.
 
 **Budget / failure to avoid:** No real command execution; label the demo illustrative and retain failure semantics in copy. [API basis](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/).
 
@@ -766,7 +766,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** MotionPath branches and MorphSVG artifact transition.
 
-**Mobile / reduced motion:** Static branch graph for reduced motion.
+**Narrow layout:** Static branch graph on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** No fake accept/reject buttons; do not imply every conflict resolves automatically. [API basis](https://gsap.com/docs/v3/Plugins/MorphSVGPlugin/).
 
@@ -778,7 +778,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Timeline clip reveal on full text blocks; optional short ScrambleText only for decorative interim glyphs.
 
-**Mobile / reduced motion:** Show both complete phrases immediately for reduced motion.
+**Narrow layout:** Show both complete phrases immediately on narrow screens.
 
 **Budget / failure to avoid:** Use a verified translation; keep a static accessible text equivalent. [API basis](https://gsap.com/docs/v3/Plugins/ScrambleTextPlugin/).
 
@@ -790,7 +790,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Timeline drives a numeric envelope used to draw SVG/canvas.
 
-**Mobile / reduced motion:** Static waveform for reduced motion.
+**Narrow layout:** Static waveform on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Do not imply a real recording; no sound or playback button in the demo. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -802,7 +802,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** DrawSVG connectors and node scale settle.
 
-**Mobile / reduced motion:** Static concept map for reduced motion.
+**Narrow layout:** Static concept map on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Do not add fake quiz choices or achievement claims. [API basis](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/).
 
@@ -814,7 +814,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** MorphSVG sequence with explicit hold times.
 
-**Mobile / reduced motion:** One representative final shape for reduced motion.
+**Narrow layout:** One representative final shape on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Test path correspondence; avoid unrelated blob animation. [API basis](https://gsap.com/docs/v3/Plugins/MorphSVGPlugin/).
 
@@ -826,7 +826,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** GSAP interpolates authored deformation weights; renderer draws the mesh.
 
-**Mobile / reduced motion:** Static contour illustration for reduced motion.
+**Narrow layout:** Static contour illustration on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Prefer authored key poses over expensive continuous physics; no image textures. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -838,7 +838,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Timeline on grouped pseudo-3D transforms or procedural mesh refs.
 
-**Mobile / reduced motion:** Simpler orthographic scene for mobile/reduced motion.
+**Narrow layout:** Simpler orthographic scene for mobile.
 
 **Budget / failure to avoid:** No decorative button-like controls; keep all elements noninteractive. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -850,7 +850,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** DrawSVG paths with a finite branching timeline.
 
-**Mobile / reduced motion:** Complete tree diagram for reduced motion.
+**Narrow layout:** Complete tree diagram on narrow screens.
 
 **Budget / failure to avoid:** Use a product-specific metaphor; no endless organic motion behind body text. [API basis](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/).
 
@@ -862,7 +862,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Context-safe GSAP tween; reverse on leave/blur.
 
-**Mobile / reduced motion:** Focus styling on touch; reduced motion retains instant arrow state.
+**Narrow layout:** Focus styling on touch.
 
 **Budget / failure to avoid:** Do not move the hit area; keep visible focus independent of animation. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -874,7 +874,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Measure target bounds and tween x/width or scaleX.
 
-**Mobile / reduced motion:** Use an immediate underline on mobile/reduced motion.
+**Narrow layout:** Use an immediate underline on mobile. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Ensure active state uses aria-current and does not depend on hover. [API basis](https://gsap.com/docs/v3/GSAP/gsap.quickTo()/).
 
@@ -886,7 +886,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Timeline transform/opacity; reverse on close with state coordination.
 
-**Mobile / reduced motion:** Shorter translation on mobile; instant open/close for reduced motion.
+**Narrow layout:** Shorter translation on mobile; instant open/close on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Escape, focus return, scroll lock cleanup and inert background are app responsibilities. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -898,7 +898,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** GSAP height tween after state change; clear inline height after completion.
 
-**Mobile / reduced motion:** Same disclosure on mobile; instant state for reduced motion.
+**Narrow layout:** Same disclosure on mobile; instant state on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Maintain aria-expanded; refresh scroll measurements after layout settles. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -910,7 +910,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Flip capture before state change, animate after React commit with stable keys.
 
-**Mobile / reduced motion:** Instant final layout for reduced motion.
+**Narrow layout:** Instant final layout on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Do not imperatively reparent React-owned nodes; announce result counts once. [API basis](https://gsap.com/docs/v3/Plugins/Flip/).
 
@@ -922,7 +922,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Scoped timeline on panels and measured height.
 
-**Mobile / reduced motion:** Immediate switch for reduced motion.
+**Narrow layout:** Immediate switch on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Use proper tab semantics, arrow keys and hidden/inert inactive content. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -934,7 +934,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Short GSAP opacity/y tween on the message.
 
-**Mobile / reduced motion:** Instant message for reduced motion.
+**Narrow layout:** Instant message on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Never shake the whole form; associate errors via aria-describedby. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -946,7 +946,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** DrawSVG check and brief panel opacity transition.
 
-**Mobile / reduced motion:** Immediate success state for reduced motion.
+**Narrow layout:** Immediate success state on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Only animate after actual success; no confetti by default and no fake completion. [API basis](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/).
 
@@ -958,7 +958,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Flip or measured y tweens coordinated with application state.
 
-**Mobile / reduced motion:** Instant stacking for reduced motion.
+**Narrow layout:** Instant stacking on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Accessible announcement and dismissal timing matter more than flourish. [API basis](https://gsap.com/docs/v3/Plugins/Flip/).
 
@@ -970,7 +970,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Flip state transition plus backdrop timeline.
 
-**Mobile / reduced motion:** Simple dialog transition on mobile; instant for reduced motion.
+**Narrow layout:** Simple dialog transition on mobile; instant on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Focus trap, Escape, return focus and route history must work; do not delay them. [API basis](https://gsap.com/docs/v3/Plugins/Flip/).
 
@@ -982,7 +982,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Flip with stable row IDs after the DOM commits.
 
-**Mobile / reduced motion:** Immediate reorder for reduced motion.
+**Narrow layout:** Immediate reorder on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Preserve semantic table and announce sort direction; no per-frame data mutation. [API basis](https://gsap.com/docs/v3/Plugins/Flip/).
 
@@ -994,7 +994,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Small opacity/scale tween on a decorative value wrapper.
 
-**Mobile / reduced motion:** Instant value plus persistent confirmation for reduced motion.
+**Narrow layout:** Instant value plus persistent confirmation on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Do not obscure subtotal changes or invent successful inventory updates. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -1006,7 +1006,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** ScrollTrigger once with scaleX, or DrawSVG for an original curved divider.
 
-**Mobile / reduced motion:** Static rule for reduced motion.
+**Narrow layout:** Static rule on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** One rule; avoid drawing every border on the page. [API basis](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/).
 
@@ -1018,7 +1018,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** ScrollTrigger once with a core stagger.
 
-**Mobile / reduced motion:** Reduce stagger on mobile; static cluster for reduced motion.
+**Narrow layout:** Reduce stagger on mobile; static cluster on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** No fabricated clients; do not embed logo images in a code-only project. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -1030,7 +1030,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** ScrollTrigger once and core rotation tween around an SVG pivot.
 
-**Mobile / reduced motion:** Static final needle for reduced motion.
+**Narrow layout:** Static final needle on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Avoid overshoot that implies values outside the scale; include units. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -1042,7 +1042,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Context-safe timeline on background-overlay opacity.
 
-**Mobile / reduced motion:** Tap/focus state on mobile; instant highlight for reduced motion.
+**Narrow layout:** Tap/focus state on mobile; instant highlight on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Never move focus on hover; maintain normal anchor navigation. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -1054,21 +1054,21 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** DrawSVG tween in response to resolved clipboard request.
 
-**Mobile / reduced motion:** Immediate status for reduced motion.
+**Narrow layout:** Immediate status on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Handle clipboard failure honestly; keep button label understandable. [API basis](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/).
 
-### M086 — Reduced-motion state transition
+### M086 — Route re-entry reset
 
-**Role / trigger:** A real global preference outside all demos. Type: state.
+**Role / trigger:** Return to a route with an automatic or scroll-linked section sequence. Type: lifecycle and state.
 
-**Choreography:** When motion preference changes, cancel ongoing decoration and settle every scene into a readable end state.
+**Choreography:** Re-enter on a stable layout and restart the section's one allowed run from its correct position. Route return at a restored scroll position uses current scroll progress instead of jumping to the top.
 
-**GSAP mechanism:** gsap.matchMedia cleanup plus immediate gsap.set final-state application.
+**GSAP mechanism:** Keep timelines in the route component's scoped `useGSAP`; teardown on unmount and call ScrollTrigger refresh after restored layout is measurable. Use a new timeline per mount, not a cross-route singleton.
 
-**Mobile / reduced motion:** Same behavior on mobile; system preference is respected by default.
+**Narrow layout:** Check the trigger start and end after the viewport changes on return.
 
-**Budget / failure to avoid:** Never override system reduced motion with a default-on app setting. [API basis](https://gsap.com/docs/v3/GSAP/gsap.matchMedia()/).
+**Budget / failure to avoid:** Navigate away and back twice; the route should retain one trigger per section, no ghost tweens and no interrupted focus. [API basis](https://gsap.com/resources/React/).
 
 ### M087 — Pointer lighting accent
 
@@ -1078,7 +1078,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Two quickTo setters drive x/y or shader uniform values.
 
-**Mobile / reduced motion:** Disable for touch and reduced motion.
+**Narrow layout:** On touch, replace the pointer-based treatment with a GSAP emphasis on section entry.
 
 **Budget / failure to avoid:** No custom cursor replacement; stop updates outside the section and remove listeners. [API basis](https://gsap.com/docs/v3/GSAP/gsap.quickTo()/).
 
@@ -1090,7 +1090,7 @@ These 40 recipes cover entrance, passive product storytelling and real applicati
 
 **GSAP mechanism:** Finite core timeline with labelled collect/organize/resolve phases.
 
-**Mobile / reduced motion:** Final organized diagram for reduced motion.
+**Narrow layout:** Final organized diagram on narrow screens. Keep a short GSAP accent that does not move text or controls.
 
 **Budget / failure to avoid:** Do not use a fake empty-state button, drag handle or clicking cursor. [API basis](https://gsap.com/docs/v3/GSAP/Timeline/).
 
@@ -1100,7 +1100,7 @@ The linked documentation was opened and relevant API examples/caveats inspected.
 
 - [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/): scroll progress, pinning, measurement and horizontal-container limits.
 - [React integration](https://gsap.com/resources/React/): scoped setup and cleanup; context-safe callbacks.
-- [matchMedia](https://gsap.com/docs/v3/GSAP/gsap.matchMedia()/): responsive and reduced-motion lifecycles.
+- [matchMedia](https://gsap.com/docs/v3/GSAP/gsap.matchMedia()/): responsive lifecycles.
 - [Timeline](https://gsap.com/docs/v3/GSAP/Timeline/): ordered and overlapping stages.
 - [SplitText](https://gsap.com/docs/v3/Plugins/SplitText/): splitting, masks, autoSplit and accessibility behavior.
 - [Flip](https://gsap.com/docs/v3/Plugins/Flip/): capture, apply layout, animate continuity.

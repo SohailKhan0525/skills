@@ -20,7 +20,6 @@
           "scroll_linked": false,
           "animation_source": "src.jsx",
           "mobile": "One column; stable vector art below text; same finite/scroll treatment.",
-          "reduced_motion": "Fully drawn static chart, copy and any real action visible.",
           "runtime_evidence": [
             "VERIFICATION.md"
           ]
@@ -38,7 +37,6 @@
           "scroll_linked": false,
           "animation_source": "src.jsx",
           "mobile": "One column; stable vector art below text; same finite/scroll treatment.",
-          "reduced_motion": "Fully drawn static chart, copy and any real action visible.",
           "runtime_evidence": [
             "VERIFICATION.md"
           ]
@@ -56,7 +54,6 @@
           "scroll_linked": true,
           "animation_source": "src.jsx",
           "mobile": "One column; stable vector art below text; same finite/scroll treatment.",
-          "reduced_motion": "Fully drawn static chart, copy and any real action visible.",
           "runtime_evidence": [
             "VERIFICATION.md"
           ]
@@ -74,7 +71,6 @@
           "scroll_linked": false,
           "animation_source": "src.jsx",
           "mobile": "One column; stable vector art below text; same finite/scroll treatment.",
-          "reduced_motion": "Fully drawn static chart, copy and any real action visible.",
           "runtime_evidence": [
             "VERIFICATION.md"
           ]
@@ -92,7 +88,6 @@
           "scroll_linked": true,
           "animation_source": "src.jsx",
           "mobile": "One column; stable vector art below text; same finite/scroll treatment.",
-          "reduced_motion": "Fully drawn static chart, copy and any real action visible.",
           "runtime_evidence": [
             "VERIFICATION.md"
           ]
@@ -110,7 +105,6 @@
           "scroll_linked": false,
           "animation_source": "src.jsx",
           "mobile": "One column; stable vector art below text; same finite/scroll treatment.",
-          "reduced_motion": "Fully drawn static chart, copy and any real action visible.",
           "runtime_evidence": [
             "VERIFICATION.md"
           ]
@@ -128,7 +122,6 @@
           "scroll_linked": false,
           "animation_source": "src.jsx",
           "mobile": "One column; stable vector art below text; same finite/scroll treatment.",
-          "reduced_motion": "Fully drawn static chart, copy and any real action visible.",
           "runtime_evidence": [
             "VERIFICATION.md"
           ]
@@ -146,7 +139,6 @@
           "scroll_linked": false,
           "animation_source": "src.jsx",
           "mobile": "One column; stable vector art below text; same finite/scroll treatment.",
-          "reduced_motion": "Fully drawn static chart, copy and any real action visible.",
           "runtime_evidence": [
             "VERIFICATION.md"
           ]
@@ -161,8 +153,7 @@
       "description": "Original path resolves into a receiver signal with a following response mark.",
       "controls": false,
       "mode": "finite",
-      "duration_seconds": 0.88,
-      "reduced_motion": "Complete static instrument with signal and response marks."
+      "duration_seconds": 0.88
     }
   ]
 }

@@ -333,7 +333,7 @@ Primary pages opened and reviewed on 2026-12-05. This is an API/documentation co
 
 **Code-only application:** Use only for existing app components that already depend on it, with clear ownership boundaries.
 
-**React / Next.js approach:** Use its documented React/client integration and reduced-motion facilities; leave primary section choreography to GSAP.
+**React / Next.js approach:** Use its documented React/client integration; leave primary section choreography to GSAP.
 
 **GSAP connection:** Assign separate elements/properties to each engine; GSAP remains the page-story orchestrator.
 
@@ -365,6 +365,6 @@ Client rendering must tolerate unavailable graphics capabilities: keep a code-bu
 
 Choose one render scheduler per scene. Drive GSAP-owned values without React setState every frame. For demand-rendered Fiber scenes, call invalidate when GSAP changes refs; a mutation alone does not schedule a frame. Dispose geometries/materials/buffers, stop tickers, remove listeners and cancel asynchronous work on route unmount. Test development remount behavior as well as production.
 
-This research did not benchmark bundle sizes, frame rates or power usage. Do not repeat vendor performance superlatives as measured facts. Profile the actual composition on a narrow mobile viewport, with reduced motion, background tab changes, slow devices and unavailable WebGL. Cap pixel ratio and scene complexity according to that evidence.
+This research did not benchmark bundle sizes, frame rates or power usage. Do not repeat vendor performance superlatives as measured facts. Profile the actual composition on a narrow mobile viewport, with background tab changes, slow devices and unavailable WebGL. Cap pixel ratio and scene complexity according to that evidence.
 
 Additional primary implementation reference: [React Three Fiber performance and demand rendering](https://r3f.docs.pmnd.rs/advanced/scaling-performance). Each library remains under its own license; this skill's open-source license covers only its original instructions and examples.

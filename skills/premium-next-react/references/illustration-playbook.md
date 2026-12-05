@@ -11,7 +11,7 @@
 
 Write the product verb first: classify, schedule, reconcile, route, compose, secure, coordinate, learn, measure, or deliver. Select entities the audience understands, then specify state transitions and a legible final outcome. Sketch a new composition using text and coordinates; do not copy an uploaded brand board.
 
-Record subject, entity labels, initial state, transformation, result, timing, trigger, narrow layout, reduced-motion state, semantic description, and maximum primitives/draw calls. A viewer should understand the same result from a static reduced-motion composition with labels.
+Record subject, entity labels, initial state, transformation, result, timing, trigger, narrow layout, semantic description, and maximum primitives/draw calls. A viewer should understand the same result from the persistent text labels.
 
 Code-only means geometry and drawing instructions are authored in the project. CSS gradients, procedural SVG filters, generated noise functions, Canvas paths, shader math, code-created meshes, and data-driven charts are allowed. Image elements, raster textures, screenshot planes, imported artwork disguised as SVG, remote model files, and base64 images are not. Do not generate an image and claim that putting it in JSX makes it code art.
 
@@ -54,7 +54,7 @@ Move the real site CTA outside this wrapper. Provide normal navigation and butto
 
 - Use a finite automatic sequence no longer than five seconds, then settle. Do not use an infinite yoyo just because it is easy. A longer explanation should follow scroll progress and remain understandable at every stop.
 - Specify causality: prepare → transform → resolve. Reserve overlap for related actions; allow a readable beat between stages. Do not claim exact timing extracted from video unless measured.
-- Reduced motion shows the final diagram plus textual stage descriptions. Decorative art can be hidden from assistive technology when a complete equivalent explanation is present. Meaningful SVG can use title/description; avoid duplicate readings.
+- The final diagram holds in place; make stage descriptions available throughout. Decorative art can be hidden from assistive technology when a complete equivalent explanation is present. Meaningful SVG can use title/description; avoid duplicate readings.
 - Pause GPU/Canvas work offscreen and when the document is hidden. Cap device-pixel ratio, particle count, textureless materials, and renderer size. Dispose GPU resources on unmount. Lazy-load below-fold rendering.
 - Use seeded randomness or deterministic geometry to avoid hydration mismatches. Never call `Math.random()` during server-rendered markup generation without a stable strategy.
 - Recompute positions on meaningful size changes, not every scroll event. Prefer transforms over layout animation. Blur, large SVG filters, and shadow animation need profiling.

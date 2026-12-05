@@ -20,8 +20,9 @@
           "scroll_linked": true,
           "animation_source": "src/components/RealSection.tsx",
           "mobile": "Describe simplified narrow composition",
-          "reduced_motion": "Describe complete static state",
-          "runtime_evidence": ["verification.md"]
+          "runtime_evidence": [
+            "verification.md"
+          ]
         }
       ]
     }
@@ -33,8 +34,7 @@
       "description": "Describe the original product-specific causal story",
       "controls": false,
       "mode": "finite",
-      "duration_seconds": 3.8,
-      "reduced_motion": "Complete labeled final diagram"
+      "duration_seconds": 3.8
     }
   ]
 }

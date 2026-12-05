@@ -43,7 +43,7 @@ def audit(root, data):
             if not ident or ident in ids:
                 errors.append(f'{label}: missing or duplicate section ID.')
             ids.add(ident)
-            for key in ('purpose','selector','recipe','family','trigger','start_state','end_state','mobile','reduced_motion'):
+            for key in ('purpose','selector','recipe','family','trigger','start_state','end_state','mobile'):
                 if not str(section.get(key,'')).strip():
                     errors.append(f'{label}: missing {key}.')
             families.add(section.get('family'))
@@ -69,8 +69,6 @@ def audit(root, data):
             errors.append(f'{label}: requires no controls and finite or scroll-linked animation.')
         if art.get('mode') == 'finite' and (not isinstance(art.get('duration_seconds'),(int,float)) or not 0 < art['duration_seconds'] <= 5):
             errors.append(f'{label}: finite autoplay duration must be greater than 0 and at most 5 seconds.')
-        if not art.get('reduced_motion'):
-            errors.append(f'{label}: document the complete still fallback.')
         if re.search(r'<(?:img|image|video|iframe)\b|data:image/', code, re.I):
             errors.append(f'{label}: prohibited image or embedded media in the declared source.')
     return errors

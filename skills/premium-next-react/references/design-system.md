@@ -74,7 +74,7 @@ Score each criterion 0 (missing), 1 (partly resolved), or 2 (specific and verifi
 6. Motion: does animation reveal sequence, relationship, hierarchy, or state?
 7. Interactions: do real controls work and communicate state?
 8. Mobile: is the layout recomposed rather than merely shrunk?
-9. Accessibility: can a keyboard/reduced-motion user complete the same task?
+9. Accessibility: can a keyboard user complete the same task?
 10. Restraint: are visual effects competing with the primary task?
 
 Target at least 16/20 with no zero in content, interactions, mobile, or accessibility. This is an editorial review aid, not an objective certification. Show evidence, not just a self-assigned score. A high score never excuses a missing GSAP section or a broken route.

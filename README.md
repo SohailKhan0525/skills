@@ -19,3 +19,5 @@ Copy the complete [`skills/premium-next-react/`](skills/premium-next-react/SKILL
 - [Runnable eight-section React example](skills/premium-next-react/examples/react-demo/README.md)
 
 [MIT license](LICENSE). External reference works and dependencies keep their own licenses.
+
+[Live 75-site audit](skills/premium-next-react/references/live-audit-75.md) · [150 browser attempts and metrics](skills/premium-next-react/references/live-audit-metrics.csv)

@@ -2,7 +2,7 @@
 
 An open-source Agent Skill for building product-specific React and Next.js sites with original code-only art and working GSAP. The skill asks what you're building, who it's for, and what visitors should do if your brief is unclear. Then it plans the page, creates at least eight useful sections on a public landing/root page, and verifies motion in a browser. It doesn't pad checkout, login or other focused routes.
 
-Illustrations are built from DOM, CSS, original inline SVG, procedural Canvas or 3D. They animate automatically or with scroll, never contain a button or mock control, and have a complete static reduced-motion state. Real site controls remain functional outside the illustrations.
+Illustrations are built from DOM, CSS, original inline SVG, procedural Canvas or 3D. They animate automatically or with scroll, never contain a button or mock control. Real site controls remain functional outside the illustrations.
 
 - [Install from GitHub or ZIP](INSTALL.md), no skill package manager.
 - [Read the skill](SKILL.md).
@@ -13,3 +13,5 @@ Illustrations are built from DOM, CSS, original inline SVG, procedural Canvas or
 - [Contribute](CONTRIBUTING.md) · [MIT](LICENSE). Third-party packages and upstream sources keep their own licenses.
 
 A catalog recipe is a design/build instruction, not a claim that all 132 effects have been implemented or tested on every host. Check the example and verification notes for the runtime coverage.
+
+See the [live 75-site audit](references/live-audit-75.md) for the new two-viewport measurements and access limits, or download the [full metrics CSV](references/live-audit-metrics.csv).

@@ -32,15 +32,14 @@ for(const width of [390,768,1440]){
   expect(errors).toEqual([])
  })
 }
-test('reduced motion retains complete still artwork, reading order and a real CTA',async({page})=>{
+test('system preference does not switch the demo to another timeline; CTA works from keyboard',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.setViewportSize({width:390,height:844})
  await page.goto('/')
  const path=page.locator('#receiver [data-motion]')
- const before=await w(path)
+ await expect.poll(async()=> (await w(path)).dash).toBeLessThan(98)
+ await expect.poll(async()=> (await w(path)).dash).toBeLessThan(1)
  await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Tab')
  await expect(page.getByRole('link',{name:'Read the field guide'})).toBeFocused()
  await page.keyboard.press('Enter'); await expect(page).toHaveURL(/#field-guide$/)
- expect(await w(path)).toEqual(before)
- expect(before.opacity).toBe(1)
 })

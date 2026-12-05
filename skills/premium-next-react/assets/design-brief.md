@@ -9,7 +9,7 @@ Do not fill unresolved decisions with fiction. Clarify missing product, audience
 - Two differing visual directions and reason for the chosen one:
 - Tokens: type, alignment rails, spacing scale, semantic colors, motion rhythm:
 - Eight distinct section jobs, real copy, source and functional control or next step:
-- Per section: GSAP family, trigger, before/after, narrow fallback, reduced-motion state, observed test:
+- Per section: GSAP family, trigger, before/after, narrow fallback, observed test:
 - Passive demo: original metaphor, silhouette, layer logic, story on scroll or finite autoplay, static equivalent, no controls:
 - Mobile structure, real data and empty/loading/error/focus states:
 - Existing framework, packages, build/lint/test commands, and browser verification targets:

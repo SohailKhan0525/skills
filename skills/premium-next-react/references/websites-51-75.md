@@ -86,7 +86,7 @@ Evidence: **Live visual + full accessibility structure**
 
 **Observed.** The hero uses generous white space, a large illustration on the left, centered rounded bold text on the right, and stacked actions: vivid green primary and white outlined existing-account secondary. Both actions have pronounced lower edges. A language/course rail sits at the hero boundary. Two captured moments showed the illustration changing from a phone to a group of characters. The accessibility structure continues through learning benefits, science, motivation, personalization, app downloads, the premium offer, English testing, and a final signup invitation.
 
-**Transfer.** Borrow the causal teaching pattern, not the mascot or artwork. For any educational product, make an original SVG character or geometric lesson system react to a meaningful learning event. Keep expressive shapes consistent with the product’s tone. Tie each section to an actual learning outcome. Use a short GSAP timeline with anticipation, success and settling phases; freeze to a completed readable state for reduced motion. Keep real account actions outside the illustration.
+**Transfer.** Borrow the causal teaching pattern, not the mascot or artwork. For any educational product, make an original SVG character or geometric lesson system react to a meaningful learning event. Keep expressive shapes consistent with the product’s tone. Tie each section to an actual learning outcome. Use a short GSAP timeline with anticipation, success and settling phases; hold the completed readable state after the final beat. Keep real account actions outside the illustration.
 
 **Limits.** Illustration state change observed; implementation library and timing not measured.
 
@@ -112,7 +112,7 @@ Evidence: **Live visual; primary crawler inaccessible**
 
 **Observed.** The browser showed a wide landscape above the proposition, with white navigation laid over the scene and a high-contrast white trial action at the upper right. The landscape fades into a light lower region. A centered dark-blue bold heading and one-line explanation sit above two equally broad pill actions, the primary filled with a blue-purple gradient and the secondary outlined. The hero places atmosphere before explicit conversion copy. Deeper page sections were not visually inspected.
 
-**Transfer.** For the no-image requirement, replace photographic scenery with an original procedural terrain, layered SVG horizon, or low-cost Canvas water field. Preserve clear reading contrast and a stable CTA zone; do not render a photograph as a data URI and call it code. A GSAP timeline can move a limited number of wave contours at different rates, then settle. Prefer a static composition on reduced motion or low-power devices. Keep the actual subscription form separate from ambient illustration.
+**Transfer.** For the no-image requirement, replace photographic scenery with an original procedural terrain, layered SVG horizon, or low-cost Canvas water field. Preserve clear reading contrast and a stable CTA zone; do not render a photograph as a data URI and call it code. A GSAP timeline can move a limited number of wave contours at different rates, then settle. Simplify rendering on low-power devices without dropping the section animation. Keep the actual subscription form separate from ambient illustration.
 
 **Limits.** Hero-only visual inspection; no claim that the underlying scene used GSAP.
 
@@ -255,7 +255,7 @@ Evidence: **Live visual + primary DOM/text**
 
 **Observed.** The inspected page has a black navigation bar, centered agency mark, exploration and search at left, and news/media access at right. A blue countdown strip precedes a dark mission hero. The hero uses very large white left-aligned type, a readable supporting paragraph, a red action, and three supporting links divided by thin rules below. Small tracked labels distinguish supporting topics. The accessible structure offers extensive mission, science, learning and media routes. Media in the dark hero was not fully visible at capture.
 
-**Transfer.** For research or engineering products, make a real milestone and its purpose explicit. Build original code-driven orbital diagrams, exploded assemblies or instrument paths, and use GSAP to expose one relationship at a time. Keep dates, countdowns and claims grounded in real product data. The illustration should not contain operational buttons; actual exploration links remain outside it. Provide a static labeled diagram for reduced motion, and prefer semantic text for technical labels so a Canvas scene is not the sole source of information.
+**Transfer.** For research or engineering products, make a real milestone and its purpose explicit. Build original code-driven orbital diagrams, exploded assemblies or instrument paths, and use GSAP to expose one relationship at a time. Keep dates, countdowns and claims grounded in real product data. The illustration should not contain operational buttons; actual exploration links remain outside it. Keep labels available while the diagram moves, and prefer semantic text for technical labels so a Canvas scene is not the sole source of information.
 
 **Limits.** Hero media content incomplete; no GSAP implementation detection or countdown accuracy audit.
 

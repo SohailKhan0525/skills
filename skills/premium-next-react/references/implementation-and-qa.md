@@ -10,7 +10,7 @@
 
 Use GSAP and its React hook with a component ref as scope. Register required plugins deliberately. In Next.js keep browser-dependent animation in a client component; keep data and static content on the server where suitable. Do not move the entire application into a client bundle to animate one section.
 
-Use `gsap.matchMedia()` for desktop/mobile/reduced-motion variants and revert it on cleanup. Use `useGSAP` dependencies/revert behavior deliberately when props change. Event callbacks that create animations need appropriate context ownership or explicit cleanup. Repeated route mounts must not multiply timelines, listeners, observers, or ScrollTriggers.
+Use `gsap.matchMedia()` for desktop/mobile variants if needed and revert it on cleanup. Use `useGSAP` dependencies/revert behavior deliberately when props change. Event callbacks that create animations need appropriate context ownership or explicit cleanup. Repeated route mounts must not multiply timelines, listeners, observers, or ScrollTriggers.
 
 Measure after layout is ready. Refresh ScrollTrigger after relevant asynchronous content or font layout changes; do not call refresh on every scroll frame. Use function-based geometry and refresh invalidation when measurements depend on viewport size. Avoid pinning an element whose ancestor transform changes its containing behavior. Pin stable wrappers and animate inner content. Keep pinned story length bounded; mobile normally uses natural document flow.
 
@@ -27,7 +27,7 @@ Keep requestAnimationFrame loops separate from React render state. Update refs o
 | Diversity | At least four motion families on an eight-section marketing page | Same fade-up copied eight times |
 | Scroll storytelling | At least two appropriate scroll-linked sequences on a full marketing page | Merely triggering the same reveal on entry |
 | Illustration behavior | Original code art, finite/scroll-driven, no controls | Screenshot, imported model, play button, fake dashboard controls |
-| Accessibility | Stable reduced-motion state and equivalent content | Removing information when motion is off |
+| Accessibility | Persistent equivalent content and keyboard focus | Hiding information while art moves |
 | Lifecycle | Route away/back and resize leave one active instance | Duplicate triggers after navigation |
 | Visual quality | Readable hierarchy, intentional alignment, responsive composition | Animation masking weak layout/content |
 
@@ -41,7 +41,7 @@ Record tool, route, viewport, date, action, expected state, observed state, and 
 2. Scroll through the whole page slowly and rapidly. Observe each section's timeline, scrub start/end, reverse scroll, and reading order. Capture time-separated frames or a recording for motion evidence.
 3. Stop at intermediate scroll positions. Text must remain readable; controls must remain usable; no essential content may require finishing an animation.
 4. Resize after scrolling. Check pin spacing, overflow, wrapped headings and illustration sizing.
-5. Enable reduced motion. Check unpinned layout, stable complete visual explanation and working actions.
+5. Inspect the narrow layout. Confirm motion still runs without obstructing native scrolling or inputs; keep the explanation and actions usable.
 6. Navigate away and back in the client router. Check cleanup and a single correct animation instance.
 7. Use keyboard only. Check focus order, navigation, forms, disclosure controls, Escape behavior and visible indicators.
 8. Check no-JavaScript or failed-animation state where practical. Essential copy and links should remain accessible.

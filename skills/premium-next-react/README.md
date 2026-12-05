@@ -15,3 +15,5 @@ Illustrations are built from DOM, CSS, original inline SVG, procedural Canvas or
 A catalog recipe is a design/build instruction, not a claim that all 132 effects have been implemented or tested on every host. Check the example and verification notes for the runtime coverage.
 
 See the [live 75-site audit](references/live-audit-75.md) for the new two-viewport measurements and access limits, or download the [full metrics CSV](references/live-audit-metrics.csv).
+
+Use the [gallery-to-production method](references/gallery-to-production.md) and [MotionSites research ledger](references/motionsites-study.md) when translating a visual reference into a distinct site.
